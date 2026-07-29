@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaique | Dev & Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body {
+  font-size: 16px;
+  padding: 10px;
+}
+
+.container {
+  width: 100%; /* Ocupa a largura toda na tela pequena */
+  display: flex;
+  flex-direction: column; /* Elementos empilhados um embaixo do outro */
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1200px; /* Limita a largura máxima no PC */
+    margin: 0 auto;    /* Centraliza o conteúdo */
+    flex-direction: row; /* Coloca os elementos lado a lado */
+  }
+  img {
+  max-width: 100%;
+  height: auto;
+}
+}
+  :root {
+    --bg: #0d0d0f;
+    --bg2: #13131a;
+    --bg3: #1a1a24;
+    --card: #16161f;
+    --border: #1f1f2e;
+    --blue: #a8c8e8;
+    --blue-soft: #7ab0d4;
+    --blue-dim: #2a3d52;
+    --blue-glow: rgba(168,200,232,0.12);
+    --text: #dce8f0;
+    --text-dim: #7a8fa0;
+    --text-faint: #3a4a58;
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--display);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SNOWFLAKE ── */
+  .snow-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.18;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(13,13,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--blue);
+    letter-spacing: 0.12em;
+  }
+
+  .nav-logo span {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  nav ul a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 3rem;
+    padding-top: 5rem;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,200,232,0.06) 0%, transparent 70%);
+    top: 50%; left: 60%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--blue-soft);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero h1 .name-accent { color: var(--blue); }
+  .hero h1 .name-dim { color: var(--text-faint); }
+
+  .hero-aliases {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .hero-aliases span {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    margin-right: 0.4rem;
+    color: var(--blue-soft);
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.65s forwards;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    border: 1px solid var(--blue-dim);
+    color: var(--blue-soft);
+    background: rgba(168,200,232,0.04);
+  }
+
+  .hero-snow-icon {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14rem;
+    color: var(--blue-dim);
+    opacity: 0.08;
+    user-select: none;
+    pointer-events: none;
+    animation: spinSlow 30s linear infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blue-soft);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    color: var(--text);
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--blue);
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* ── SOBRE ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-dim);
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-text p strong {
+    color: var(--blue-soft);
+    font-weight: 600;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .stat-card:hover {
+    border-color: var(--blue-dim);
+    background: var(--bg3);
+  }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ── TRAJETÓRIA ── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1px 1fr;
+    gap: 0 2rem;
+    padding-bottom: 2.5rem;
+    align-items: start;
+  }
+
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--blue-soft);
+    text-align: right;
+    padding-top: 0.25rem;
+    letter-spacing: 0.08em;
+  }
+
+  .tl-line {
+    position: relative;
+    background: var(--border);
+    width: 1px;
+  }
+
+  .tl-line::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: 50%;
+    transform: translateX(-50%);
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 8px var(--blue-soft);
+  }
+
+  .tl-content h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    padding-top: 0;
+  }
+
+  .tl-content p {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ── INTERESSES ── */
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+
+  .interest-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .interest-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .interest-card:hover {
+    border-color: var(--blue-dim);
+    transform: translateY(-2px);
+  }
+
+  .interest-card:hover::before { opacity: 1; }
+
+  .interest-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .interest-card h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--blue-soft);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .interest-card p {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-group h3 {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 3px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--blue-dim);
+    color: var(--blue-soft);
+    background: var(--blue-glow);
+  }
+
+  /* ── SPOTIFY TABLE ── */
+  .spotify-table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .spotify-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .spotify-table-wrap thead tr {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spotify-table-wrap th {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue-soft);
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+  }
+
+  .spotify-table-wrap td {
+    padding: 1rem 1.2rem;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .spotify-table-wrap tr:last-child td { border-bottom: none; }
+
+  .spotify-table-wrap tr:hover td {
+    background: var(--bg3);
+    color: var(--text);
+  }
+
+  .spotify-row td:first-child {
+    font-family: var(--mono);
+    color: var(--text-faint);
+    font-size: 0.75rem;
+  }
+
+  .spotify-code {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--blue-soft);
+    background: var(--bg3);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  .fav-badge {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    background: rgba(168,200,232,0.1);
+    border: 1px solid var(--blue-dim);
+    color: var(--blue-soft);
+    margin-left: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .spotify-link {
+    color: var(--blue-soft);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    transition: color 0.2s;
+  }
+
+  .spotify-link:hover { color: var(--blue); }
+
+  /* ── CURIOSIDADES ── */
+  .curiosities-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .curiosity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    transition: border-color 0.2s;
+  }
+
+  .curiosity-item:hover { border-color: var(--blue-dim); }
+
+  .curiosity-emoji {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .curiosity-text {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ── FUTURO ── */
+  .future-block {
+    background: linear-gradient(135deg, var(--card) 0%, rgba(42,61,82,0.3) 100%);
+    border: 1px solid var(--blue-dim);
+    border-radius: 8px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .future-block::before {
+    content: '❄';
+    position: absolute;
+    top: -1rem; right: 2rem;
+    font-size: 8rem;
+    color: var(--blue-dim);
+    opacity: 0.08;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .future-block p {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 680px;
+  }
+
+  .future-block p strong {
+    color: var(--blue-soft);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    letter-spacing: 0.08em;
+  }
+
+  footer .footer-frost {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--blue-soft);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spinSlow {
+    from { transform: translateY(-50%) rotate(0deg); }
+    to   { transform: translateY(-50%) rotate(360deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+    nav ul { gap: 1rem; }
+    .hero { padding: 0 1.2rem; padding-top: 5rem; }
+    section { padding: 3rem 1.2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .interests-grid { grid-template-columns: 1fr 1fr; }
+    .curiosities-list { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SNOW CANVAS -->
+<canvas class="snow-canvas" id="snowCanvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">❄ frost<span>.dev</span></div>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#trajetoria">Trajetória</a></li>
+    <li><a href="#interesses">Interesses</a></li>
+    <li><a href="#musicas">Músicas</a></li>
+    <li><a href="#curiosidades">Curiosidades</a></li>
+    <li><a href="#futuro">Futuro</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-snow-icon">❄</div>
+
+  <p class="hero-tag">// desenvolvedor · estudante · 3º ano</p>
+  <h1>
+    <span class="name-dim">Olá,<br>sou </span><span class="name-accent">Kaique.</span>
+  </h1>
+  <div class="hero-aliases">
+    apelidos: <span>ka</span><span>kai</span><span>frost</span><span>toddynho</span>
+  </div>
+  <p class="hero-desc">
+    Desenvolvimento de sistemas, IA e muita energia. Programo sites no tédio, faço parte do grêmio estudantil e sempre estou aprendendo algo novo.
+  </p>
+  <div class="hero-badges">
+    <span class="badge">Curso AI 901 · Microsoft / SENAI</span>
+    <span class="badge">Dev de Sistemas</span>
+    <span class="badge">Grêmio Estudantil</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <p class="section-label reveal">// 01 — sobre</p>
+  <h2 class="section-title reveal">Quem é o <em>Frost?</em></h2>
+
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Meu nome é <strong>Kaique</strong>, nasci em <strong>05/11/2008</strong> e sou um estudante do 3º ano do ensino médio/técnico. Sou uma pessoa <strong>energética e ativa</strong>, que gosta de estar sempre em movimento — seja estudando, programando ou participando do grêmio estudantil.</p>
+      <p>Aprendi muito sobre <strong>organização e proatividade</strong> com o grêmio. Gosto de resolver problemas com código e, quando o tédio bate, abro o editor e começo a criar.</p>
+      <p>Tenho <strong>4 irmãos</strong> e amo dinossauros desde pequeno. Toco piano do jeito que aprendi aos 9 anos — o suficiente pra impressionar, haha.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <span class="stat-num">3º</span>
+        <span class="stat-label">Ano Médio/Técnico</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">AI901</span>
+        <span class="stat-label">Microsoft · SENAI</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Irmãos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">17</span>
+        <span class="stat-label">Anos de Idade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRAJETÓRIA -->
+<section id="trajetoria">
+  <p class="section-label reveal">// 02 — trajetória</p>
+  <h2 class="section-title reveal">Minha <em>Jornada</em></h2>
+
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <span class="tl-year">2017</span>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <h3>🎹 Piano</h3>
+        <p>Aprendi o básico de piano aos 9 anos — uma habilidade que guardo com carinho até hoje.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span class="tl-year">2023</span>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <h3>💻 Desenvolvimento de Sistemas</h3>
+        <p>Ingresso no curso técnico de Desenvolvimento de Sistemas. Início da jornada oficial no mundo do código.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span class="tl-year">2024</span>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <h3>🏛 Grêmio Estudantil</h3>
+        <p>Participação ativa no grêmio estudantil, desenvolvendo liderança, organização e proatividade.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span class="tl-year">2025</span>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <h3>🤖 Curso AI 901 · Microsoft / SENAI</h3>
+        <p>Cursando inteligência artificial pela Microsoft em parceria com o SENAI — expandindo horizontes para além do desenvolvimento tradicional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INTERESSES -->
+<section id="interesses">
+  <p class="section-label reveal">// 03 — interesses & hobbies</p>
+  <h2 class="section-title reveal">O que me <em>move</em></h2>
+
+  <div class="interests-grid reveal">
+    <div class="interest-card">
+      <span class="interest-icon">🎵</span>
+      <h3>Música</h3>
+      <p>Ouço um pouco de tudo, mas pop internacional e pop nacional são minha vibe principal. Sempre com fones no ouvido.</p>
+    </div>
+    <div class="interest-card">
+      <span class="interest-icon">🎬</span>
+      <h3>Filmes & Séries</h3>
+      <p>Ação e comédia são meus gêneros favoritos. The Flash é minha série preferida e Jurassic Park/World domina na lista de filmes.</p>
+    </div>
+    <div class="interest-card">
+      <span class="interest-icon">🎮</span>
+      <h3>Jogos</h3>
+      <p>Grande fã de MOBA. Mobile Legends é meu jogo favorito — estratégia, teamwork e adrenalina numa tela só.</p>
+    </div>
+    <div class="interest-card">
+      <span class="interest-icon">💻</span>
+      <h3>Programação</h3>
+      <p>Quando bate o tédio, abro o editor. Programar sites é um hobbie que virou habilidade profissional.</p>
+    </div>
+    <div class="interest-card">
+      <span class="interest-icon">✏️</span>
+      <h3>Desenho</h3>
+      <p>Gosto de desenhar — uma forma de expressar criatividade fora do código. Arte e tech andam juntos.</p>
+    </div>
+    <div class="interest-card">
+      <span class="interest-icon">🦕</span>
+      <h3>Dinossauros</h3>
+      <p>Uma paixão que veio de Jurassic Park e nunca foi embora. Fósseis, espécies, evolução — tudo fascina.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">// 04 — habilidades</p>
+  <h2 class="section-title reveal">Stack & <em>Conhecimentos</em></h2>
+
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <h3>Frontend / Web</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Sites Responsivos</span>
+        <span class="skill-tag">Banco de Dados</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Inteligência Artificial</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Curso AI 901</span>
+        <span class="skill-tag">Microsoft AI</span>
+        <span class="skill-tag">Fundamentos de IA</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Soft Skills</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Organização</span>
+        <span class="skill-tag">Proatividade</span>
+        <span class="skill-tag">Liderança</span>
+        <span class="skill-tag">Trabalho em equipe</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Ferramentas</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">MySql</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MÚSICAS / SPOTIFY -->
+<section id="musicas">
+  <p class="section-label reveal">// 05 — músicas favoritas</p>
+  <h2 class="section-title reveal">Meu <em>Spotify</em></h2>
+
+  <div class="spotify-table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Álbum / Música</th>
+          <th>Código Spotify</th>
+          <th>Ouvir</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="spotify-row">
+          <td>01</td>
+          <td>Renaissence</td>
+          <td><span class="spotify-code">spotify:album:Renaissence</span></td>
+          <td><a class="spotify-link" href="https://open.spotify.com/intl-pt/album/6FJxoadUE4JNVwWHghBwnb?si=HrlZnViNRbqSAOgy6AK1HA" target="_blank">→ Abrir</a></td>
+        </tr>
+        <tr class="spotify-row">
+          <td>02</td>
+          <td>Super</td>
+          <td><span class="spotify-code">spotify:album:Super</span></td>
+          <td><a class="spotify-link" href="https://open.spotify.com/intl-pt/album/66R0BPV3pIJCpOWjAc1MBD?si=i5I8SyoxRcSzel3EXs-hIw" target="_blank">→ Abrir</a></td>
+        </tr>
+        <tr class="spotify-row">
+          <td>03</td>
+          <td>Brutal Paraiso</td>
+          <td><span class="spotify-code">spotify:album:Brutal_Paraiso</span></td>
+          <td><a class="spotify-link" href="https://open.spotify.com/intl-pt/album/3MhU6GRGIRgdjoDgltogAQ?si=gnAjRJtoR7mZJIanFohQ7g" target="_blank">→ Abrir</a></td>
+        </tr>
+        <tr class="spotify-row">
+          <td>05</td>
+          <td>Infinito</td>
+          <td><span class="spotify-code">spotify:album:Infinito</span></td>
+          <td><a class="spotify-link" href="https://open.spotify.com/intl-pt/album/6wAEkrOV1p38k0tAUxGFGH?si=b99613bfcf4240fa" target="_blank">→ Abrir</a></td>
+        </tr>
+        <tr class="spotify-row">
+            <tr class="spotify-row">
+                <td>04</td>
+                <td>The Album</td>
+                <td><span class="spotify-code">spotify:album:the_album</span></td>
+                <td><a class="spotify-link" href="https://open.spotify.com/intl-pt/album/71O60S5gIJSIAhdnrDIh3N?si=de8f290e1b7f49e3" target="_blank">→ Abrir</a></td>
+              </tr>
+              <tr class="spotify-row">
+          <td>06</td>
+          <td>Daughther <span class="fav-badge">⭐ favorita</span></td>
+          <td><span class="spotify-code">spotify:track:daughther</span></td>
+          <td><a class="spotify-link" href="https://open.spotify.com/intl-pt/track/0hWCzWl04zT7P6vMy63XCN?si=c457d8ad8c1845c7" target="_blank">→ Abrir</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:1rem; font-family: var(--mono); font-size:0.72rem; color:var(--text-faint);">
+    * Escaneie os códigos de barras do Spotify com o app para abrir diretamente cada álbum.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- CURIOSIDADES -->
+<section id="curiosidades">
+  <p class="section-label reveal">// 06 — curiosidades</p>
+  <h2 class="section-title reveal">Sobre o <em>Frost</em></h2>
+
+  <div class="curiosities-list reveal">
+    <div class="curiosity-item">
+      <span class="curiosity-emoji">🦕</span>
+      <span class="curiosity-text">Sou apaixonado por dinossauros — Jurassic Park/World é a franquia de filmes que mais amo.</span>
+    </div>
+    <div class="curiosity-item">
+      <span class="curiosity-emoji">⚡</span>
+      <span class="curiosity-text">Minha série favorita é <strong style="color:var(--blue-soft)">The Flash</strong> — velocidade e tecnologia numa combinação perfeita.</span>
+    </div>
+    <div class="curiosity-item">
+      <span class="curiosity-emoji">🎮</span>
+      <span class="curiosity-text">Meu jogo favorito é <strong style="color:var(--blue-soft)">Mobile Legends</strong> — MOBA raiz com muito teamplay.</span>
+    </div>
+    <div class="curiosity-item">
+      <span class="curiosity-emoji">🎹</span>
+      <span class="curiosity-text">Aprendi o básico de piano aos 9 anos e não esqueci. Toco levemente até hoje.</span>
+    </div>
+    <div class="curiosity-item">
+      <span class="curiosity-emoji">✏️</span>
+      <span class="curiosity-text">Desenhar é um hobbie secreto — criatividade vai além do código.</span>
+    </div>
+    <div class="curiosity-item">
+      <span class="curiosity-emoji">👨‍👩‍👦</span>
+      <span class="curiosity-text">Tenho <strong style="color:var(--blue-soft)">4 irmãos</strong> — família grande, energia maior ainda.</span>
+    </div>
+    <div class="curiosity-item">
+      <span class="curiosity-emoji">🎂</span>
+      <span class="curiosity-text">Nasci em <strong style="color:var(--blue-soft)">05/11/2008</strong> . </span>
+    </div>
+    <div class="curiosity-item">
+      <span class="curiosity-emoji">❄️</span>
+      <span class="curiosity-text">Me chamam de ka, kai, <strong style="color:var(--blue-soft)">frost</strong> e toddynho. Frost é o apelido que mais representa.</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FUTURO -->
+<section id="futuro">
+  <p class="section-label reveal">// 07 — futuro</p>
+  <h2 class="section-title reveal">Onde quero <em>chegar</em></h2>
+
+  <div class="future-block reveal">
+    <p>
+      Meu objetivo é ingressar na faculdade de <strong>Ciências da Computação</strong> ou <strong>Análise e Desenvolvimento de Sistemas</strong> e trabalhar na área de tecnologia. O foco principal é me tornar <strong>analista de dados</strong> — uma área que combina lógica, criatividade e impacto real nos negócios.
+    </p>
+    <br>
+    <p>
+      Acredito que a combinação de <strong>desenvolvimento de sistemas + inteligência artificial</strong> que estou construindo agora é o caminho certo para chegar lá. Um passo de cada vez, com organização e muita proatividade.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Kaique "Frost" — Todos os direitos reservados</p>
+  <span class="footer-frost">❄ frost.dev</span>
+</footer>
+
+<script>
+// ── SNOW ──
+const canvas = document.getElementById('snowCanvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+const flakes = Array.from({ length: 38 }, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 2.5 + 0.5,
+  speed: Math.random() * 0.4 + 0.1,
+  drift: Math.random() * 0.3 - 0.15,
+  opacity: Math.random() * 0.4 + 0.1
+}));
+
+function drawFlake(f) {
+  ctx.save();
+  ctx.globalAlpha = f.opacity;
+  ctx.fillStyle = '#a8c8e8';
+  ctx.beginPath();
+  ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animateSnow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  flakes.forEach(f => {
+    drawFlake(f);
+    f.y += f.speed;
+    f.x += f.drift;
+    if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+    if (f.x > canvas.width) f.x = 0;
+    if (f.x < 0) f.x = canvas.width;
+  });
+  requestAnimationFrame(animateSnow);
+}
+
+animateSnow();
+
+// ── REVEAL ON SCROLL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
